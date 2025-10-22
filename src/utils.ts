@@ -129,7 +129,7 @@ export const calculateDamage = async (
   //compMoveIdx: number
 ) => {
   //console.log('attacker move idx:', attackerMoveIdx);
-  let MP, TF;
+  let MP;
   if (!attacker.movesBattle) MP = 0;
   else
     MP = attacker.movesBattle[attackerMoveIdx].power
@@ -156,24 +156,20 @@ export const calculateDamage = async (
         (t: { name: string }) => t.name === defender.type
       )
     ) {
-      TF = 2;
       totalPower += (MP + PA) * 2 - PD;
     } else if (
       damageRelations.half_damage_to.some(
         (t: { name: string }) => t.name === defender.type
       )
     ) {
-      TF = 0.5;
       totalPower += (MP + PA) / 2 - PD;
     } else if (
       damageRelations.no_damage_to.some(
         (t: { name: string }) => t.name === defender.type
       )
     ) {
-      TF = 0;
       totalPower += (MP + PA) * 0 - PD;
     } else {
-      TF = 1;
       totalPower += (MP + PA) * 1 - PD;
     }
   } catch (error) {
