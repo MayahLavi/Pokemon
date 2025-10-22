@@ -466,6 +466,7 @@ body {
     flex-direction: row;
     align-items: flex-start;
     padding: 10px;
+    margin-top: 55px;
   }
 
   .images-row {
@@ -510,6 +511,7 @@ body {
   .rate-container {
     height: fit-content;
     padding: 5px;
+    margin-right: 10px;
   }
 
   .stats-container {
